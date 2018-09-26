@@ -153,3 +153,4 @@ POST | /users/login | Handles login attempt for any user
 - [Build a Flexible CRUD App with Spring Boot in 20 Minutes - Okta/Stormpath](https://stormpath.com/blog/tutorial-crud-spring-boot-20-minutes)
 - [Spring Boot Reference Guide](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/)
 - [Introduction to JSON Web Tokens](https://jwt.io/introduction/)
+- [Using MySQL in Spring Boot](http://blog.netgloo.com/2014/10/27/using-mysql-in-spring-boot-via-spring-data-jpa-and-hibernate/)
