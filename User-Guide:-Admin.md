@@ -16,7 +16,6 @@
 
 #### Project Matching
 - This page runs the project matching algorithm and assigns students to projects based off the student rankings.
-- The admin first enters the number of choices that they wish the project matching to consider. For example, if the admin enters "5," the top five ranked choices of each student are considered.
+- Assignments are created based on a combination of semester and year so only projects and students with matching semesters and years will be assigned to one another. 
 - By hovering over each student, their top choices can be seen.
 - Students can be manually dragged to different projects.
-
