@@ -28,6 +28,7 @@
 - Clone from the [CSCI 401 Project Platform Github repository](https://github.com/joanhong/csci401-project). 
 - Download [Spring Tool Suite](https://spring.io/tools/sts/all), which should feel familiar because it's built on Eclipse. 
 - Import as a Git project. 
+- Alternatively to import the project open File from filesystem then right click on the project → Configure → convert to Maven project 
 - Note: Please use a different IDE for client code or look for a TypeScript plugin. You will be very sad if you try to use plain STS for frontend code :(
 
 #### Connect to MySQL Database 
