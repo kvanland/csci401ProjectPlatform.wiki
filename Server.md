@@ -88,6 +88,12 @@ POST | /users/stakeholder-registration | Register a stakeholder
 POST | /users/student-emails-registration | Register valid student emails from admin side and send invitation emails
 POST | /users/login | Handles login attempt for any user
 
+##### Admin Configuration Controller
+
+Type | Route | Description
+---- | ----- | -----------
+GET | /admin/run-algorithm | Compiles all necessary information from the database and send it to the python flask server to calculate the project matches.
+
 #### Application Start
 
 - In package *capstone* is PlatformApplication.java. This kicks off the entire Spring Application. In this class, you can enable "filters" that performs some action for a request to and/or a response from a resource. For example, the JWT Filter allows you to require JWT authentication for specified URLs. 
