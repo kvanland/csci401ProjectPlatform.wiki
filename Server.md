@@ -64,7 +64,7 @@ GET | /projects/student/{email} | Get a student's project
 GET | /projects/{projectId}/students | Get all students on a project
 GET | /projects/{projectId}/stakeholder | Get stakeholder on a project
 GET | /projects/assignment | Run project matching algorithm and get matchings
-POST | /projects/assign-to-students | Assign projects to students
+POST | /projects/assign-to-students | Pinged by the python flask server with the project matches generated on the flask server
 POST | /projects/{email}/submit-ranking | Submit project ranking for a student
 POST | /projects/save/{email} | Save a new project and attach a stakeholder to that project
 POST | /projects/pending/{projectId} | Set status of project to Pending Approval
