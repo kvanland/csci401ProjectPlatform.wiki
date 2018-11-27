@@ -15,14 +15,13 @@
 - **Language:** [TypeScript](https://www.typescriptlang.org/), a superset of JavaScript, since we implemented the frontend using React and most members on the team were already familiar with it.
 - **Frameworks/Libraries:** 
   * [React](https://projects.spring.io/spring-boot/): An efficient, component-based library which would automatically update views based on changing data.
-  * [React Bootstrap](https://react-bootstrap.github.io/): Helped us build a professional, aesthetic interface. Our wireframes were made using Bootstrap elements, making it a natural choice for actual development. 
-  * [React DnD](http://react-dnd.github.io/react-dnd/): Drag and Drop components for React that were used to implement Student Project Ranking and Admin Project Matching pages. This was chosen for its ease of use and detailed documentation available.
+  * [Blueprint.js](https://blueprintjs.com): Helped us build a professional, aesthetic interface. 
   * [Yarn](https://yarnpkg.com/en/): Packaged our code and increased development speed when testing in only the frontend.
 
 ### Set Up
 - Clone from the [CSCI 401 Project Platform Github repository](https://github.com/joanhong/csci401-project). 
 - Install yarn using [Homebrew](https://brew.sh/): `brew install yarn`
-- Use `npm install` for react-bootstrap, react-dnd, and react-datepicker (or simply `npm update` to update all)
+- Use `yarn` to install the necessary dependencies.
 - Open the **client** folder in an IDE (we recommend [Visual Studio Code](https://code.visualstudio.com/))
 
 ### Running the Application
@@ -49,41 +48,40 @@ import ProjectProposal from './ProjectProposal/index';
 ```
 - In the `render()` function, use LinkContainers from react-router-bootstrap and Routes wrapped within a `<BrowserRouter>` (see [client/src/scenes/stakeholder/StakeholderNavigation.tsx](https://github.com/joanhong/csci401-project/blob/master/client/src/scenes/stakeholder/StakeholderNavigation.tsx) for an example)
 
-#### Pulling Data from Server
-"That's so fetch"
-
-- Include a `launch()` function in your React component, and add the line `this.launch = this.launch.bind(this);` to the constructor.
-- In the function, use `fetch()` to navigate to navigate to the corresponding URL defined in the server code. Receive the response in JSON, then update the state appropriately.
-```javascript
-fetch('http://localhost:8080/projects/assignment')
-  .then(response => response.json())
-  .then(data => this.setState({projects: data}));
+#### Sending GET/POST requests to the java server
+Examples:
 ```
-- Note: The JSON response must in a format compatible with `projects`. The naming for items in the JSON output must match the naming of the properties in the React component:
-```javascript
-export type Project = {
-  projectId: number;
-  projectName: string;
-  minSize: number;
-  maxSize: number;
-  members: Array<StudentInfo>;
-};
+const response = await fetchServer('/projects/email-assignments', 'POST', { 
+      'year': this.state.editYear, 
+      'semester': this.state.editSemester
+    });
+    if (response.ok) {
+      MainToast.show({
+        message: 'Projects assignments were successfully emailed to students.',
+        intent: 'success',
+        icon: 'tick',
+      });
+    } else {
+      MainToast.show({
+        message: 'Could not email projects.',
+        intent: 'danger',
+        icon: 'error',
+      });
+    }
 ```
 
-#### Updating the Database
-- Use an `XMLHttpRequest()` and POST to send JSON data back to the server.
-- Instantiate a request: `var request = new XMLHttpRequest();`
-- Set credentials: `request.withCredentials = true;`
-- Navigate to the appropriate URL: `request.open('POST', 'http://localhost:8080/projects/assign-to-students');`
-- Convert data to JSON: `var data = JSON.stringify(this.state.projects);`
-- Set the headers and send the request:
-```javascript
-request.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
-request.setRequestHeader('Cache-Control', 'no-cache');
-request.send(data);
 ```
-- See [client/src/scenes/admin/ProjectMatching/index.tsx](https://github.com/joanhong/csci401-project/blob/master/client/src/scenes/admin/ProjectMatching/index.tsx) for an example.
+const response = await fetchServer(`/projects/stakeholder/${getUserEmail()}`, 'GET');
 
+        if (response.ok) {
+            const data = await response.json();
+
+            this.setState({
+                projects: data,
+                isLoading: false
+            });
+        }
+```
 ### Some Helpful Links
 - [Fetch Requests to pull data from REST API](https://facebook.github.io/react-native/docs/network.html)
 - [Intro to React Tutorial](https://reactjs.org/tutorial/tutorial.html)
